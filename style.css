@@ -1,0 +1,355 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --bg1: #667eea;
+  --bg2: #764ba2;
+  --primary: #3498db;
+  --primary2: #2980b9;
+  --card: rgba(255, 255, 255, 0.96);
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+  color: #111;
+  line-height: 1.6;
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+header {
+  background: linear-gradient(135deg, #2c3e50, var(--primary));
+  color: #fff;
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.18), transparent 35%);
+  pointer-events: none;
+}
+
+header h1 {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  margin-bottom: 10px;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.student-info {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 16px;
+  font-size: 1.05rem;
+  font-weight: 300;
+  position: relative;
+}
+
+main {
+  padding: 36px 20px 48px;
+}
+
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+ol > li {
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-left-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+ol > li::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -50px;
+  top: -60px;
+  background: radial-gradient(circle, rgba(52, 152, 219, 0.35) 0%, rgba(52, 152, 219, 0) 70%);
+  pointer-events: none;
+}
+
+ol > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+  border-left-color: #e74c3c;
+}
+
+ol > li h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #2c3e50;
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 10px 30px rgba(52, 152, 219, 0.35);
+}
+
+.video-container {
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #0b1220;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+th {
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  padding: 14px;
+  text-align: left;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 14px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+tr:nth-child(even) td {
+  background: #f8fbff;
+}
+
+tr:hover td {
+  background: #f1f7ff;
+}
+
+.hash {
+  font-family: "Courier New", monospace;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 10px;
+  display: inline-block;
+  word-break: break-word;
+}
+
+.cracked {
+  color: #c0392b;
+  font-weight: 800;
+}
+
+.success {
+  color: #27ae60;
+  font-weight: 800;
+}
+
+details {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+  border-radius: 12px;
+  border-left: 5px solid #f39c12;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.level-info {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e8f5e8, #d4edda);
+  border-left: 5px solid #28a745;
+  color: #155724;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+  main {
+    padding: 24px 12px;
+  }
+  .student-info {
+    flex-direction: column;
+    gap: 8px;
+  }
+  ol > li {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ol > li { transition: none; }
+}
+
+.download,
+.footer,
+.card,
+.header,
+h2,
+ul,
+li,
+.highlight,
+.table,
+.identity {
+  /* legacy: biar tidak bentrok jika ada halaman lain di folder yang sama */
+  font-family: inherit;
+}
+
+.header {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #1d4ed8;
+  margin-bottom: 15px;
+  font-size: 28px;
+}
+
+h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #111827;
+}
+
+ul {
+  padding-left: 25px;
+  margin-top: 10px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+.highlight {
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #1e3a8a;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.table th {
+  background: #2563eb;
+  color: white;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #666;
+}
+
+.download {
+  display: inline-block;
+  margin-top: 20px;
+  background: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.download:hover {
+  background: #1e40af;
+}
+
